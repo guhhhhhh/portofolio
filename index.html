@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio | Tangguh Yodha Arzugadi</title>
+  <style>
+    /* ===== Reset ===== */
+    * {margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth;}
+    body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#0f172a; color:#e2e8f0; line-height:1.6;}
+
+    /* ===== Scroll Progress Bar ===== */
+    #progress {position:fixed; top:0; left:0; height:4px; background:#f59e0b; width:0%; z-index:9999;}
+
+    /* ===== Navbar ===== */
+    header {position:fixed; width:100%; top:0; background:rgba(15,23,42,0.8); backdrop-filter:blur(10px); z-index:1000; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center;}
+    header .logo {font-size:1.5rem; font-weight:700; color:#f59e0b;}
+    header nav ul {list-style:none; display:flex; gap:1.5rem;}
+    header nav ul li a {color:#e2e8f0; text-decoration:none; transition:0.3s;}
+    header nav ul li a:hover {color:#f59e0b;}
+
+    /* ===== Hero ===== */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; background: url(images/muallimin-bg.jpg) no-repeat center center/cover;   position: relative; color: white; z-index: 1;}
+
+/* overlay hitam transparan + blur */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* warna hitam transparan */
+  backdrop-filter: blur(3px); /* efek blur */
+  z-index: -1; /* taruh di belakang konten */
+}
+
+/* konten hero (foto profil + teks) */
+.hero-content {
+  position: relative;
+  z-index: 2; /* biar gak ketiban overlay */
+}
+
+    .hero img {width:170px; height:170px; border-radius:50%; border:4px solid #f59e0b; margin-bottom:1rem; opacity:0; transform:scale(0.8); transition:1s ease;}
+    .hero h2 {font-size:2rem; margin-bottom:0.5rem;}
+    .hero h2 span {color:#f59e0b;}
+    .hero p {font-size:1.1rem; color:#94a3b8;}
+
+    /* Typing Effect */
+    .typing {color:#f59e0b; font-weight:bold; border-right:2px solid #f59e0b; animation:blink 0.7s infinite;}
+    @keyframes blink {50%{border-color:transparent;}}
+
+    /* ===== Section Umum ===== */
+    section {padding:4rem 2rem; max-width:1000px; margin:auto;}
+    section h2 {font-size:1.8rem; margin-bottom:1rem; color:#f59e0b; text-align:center;}
+    section p, section li {color:#cbd5e1;}
+
+    /* ===== Timeline Style ===== */
+    .timeline {border-left:3px solid #f59e0b; padding-left:1.5rem; margin-top:1rem;}
+    .timeline div {margin-bottom:1rem;}
+    .timeline div h3 {color:#e2e8f0; font-size:1.1rem;}
+
+    /* ===== Projects ===== */
+    .projects {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin-top:1rem;}
+    .project-card {background:rgba(255, 255, 255, 0.05); padding:1rem; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.4); transition:0.3s; opacity:0; transform:translateY(40px);}
+    .project-card:hover {transform:translateY(-5px) scale(1.02);}
+
+    /* ===== Contact ===== */
+    .contact p {text-align:center; margin:0.5rem 0;}
+    .contact a {color:#f59e0b; text-decoration:none;}
+
+    /* ===== Footer ===== */
+    footer {text-align:center; padding:1rem; background:#1e293b; color:#94a3b8; margin-top:2rem;}
+
+    /* ===== Fade-in Animations ===== */
+    .fade-in {opacity:0; transform:translateY(40px); transition:1s ease;}
+    .fade-in.show {opacity:1; transform:translateY(0);}
+  </style>
+</head>
+<body>
+  <!-- Progress Bar -->
+  <div id="progress"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">Tangguh Yodha</div>
+    <nav>
+      <ul>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#education">Pendidikan</a></li>
+        <li><a href="#organization">Organisasi</a></li>
+        <li><a href="#projects">Karya</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="images/Tangguh Yodha 3.jpg" alt="Foto Profil" id="profile-pic">
+    <h2>Halo, Saya <span>Tangguh Yodha Arzugadi</span></h2>
+    <p><span class="typing" id="typing"></span></p>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="fade-in">
+    <h2>Motto</h2>
+    <p>"Indonesia tidak akan bersinar dengan obor besar di Jakarta, tapi dengan lilin-lilin di desa-desa" </p>
+   <p> - Muhammad Hatta -</p>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="fade-in">
+    <h2>Riwayat Pendidikan</h2>
+    <div class="timeline">
+      <div>
+        <h3>MTs Muallimin Muhammadiyah Yogyakarta (2020 - 2023)</h3>
+      </div>
+      <div>
+        <h3>MA Muallimin Muhammadiyah Yogyakarta (2023 - 2026)</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organization -->
+  <section id="organization" class="fade-in">
+    <h2>Riwayat Organisasi</h2>
+    <div class="timeline">
+      <div>
+        <h3>Anggota Bidang Redaksi Lembaga Pers Muallimin</h3>
+        <p>Agustus 2023 - Juli 2024</p>
+      </div>
+      <div>
+        <h3>Wakil Ketua Lembaga Pers Muallimin</h3>
+        <p>Agustus 2024 - Agustus 2025</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="fade-in">
+    <h2>Publikasi & Karya</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>20 Artikel di Kweeks News</h3>
+        <a href="https://www.kweeksnews.com" target="_blank">Lihat Artikel</a>
+      </div>
+      <div class="project-card">
+        <h3>4 Artikel di Majalah "SINAR"</h3>
+      </div>
+      <div class="project-card">
+        <h3>Arsip Lengkap Karya</h3>
+        <a href="https://drive.google.com/drive/folders/11UnzlKckDuxT-TXxijvAf5GF9_h1NTY6" target="_blank">Lihat di Google Drive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="fade-in contact">
+    <h2>Kontak</h2>
+    <p>Email: <a href="mailto:tangguhyodha51@gmail.com">tangguhyodha51@gmail.com</a></p>
+    <p>Instagram: <a href="https://www.instagram.com/yodha.arz/" target="_blank">@yodha.arz</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tangguh Yodha Arzugadi. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // ===== Scroll Progress Bar =====
+    window.addEventListener("scroll", () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (scrollTop / scrollHeight) * 100;
+      document.getElementById("progress").style.width = scrolled + "%";
+    });
+
+    // ===== Typing Effect =====
+    const texts = ["Pelajar", "Penulis", "Aktivis", "Mantan Wakil Ketua LPM"];
+    let count = 0, index = 0, currentText = "", letter = "";
+    (function type(){
+      if(count === texts.length) count = 0;
+      currentText = texts[count];
+      letter = currentText.slice(0, ++index);
+      document.getElementById("typing").textContent = letter;
+      if(letter.length === currentText.length){
+        count++; index = 0;
+        setTimeout(type, 1000);
+      } else {
+        setTimeout(type, 120);
+      }
+    }());
+
+    // ===== Fade-in on Scroll =====
+    const faders = document.querySelectorAll(".fade-in, .project-card, #profile-pic");
+    const appearOptions = {threshold:0.2};
+    const appearOnScroll = new IntersectionObserver((entries, observer)=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add("show");
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = "translateY(0) scale(1)";
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader=>{appearOnScroll.observe(fader);});
+  </script>
+</body>
+</html>
